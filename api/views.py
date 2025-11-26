@@ -27,7 +27,7 @@ class DoctorViewSet(ModelViewSet):
 class MadreViewSet(ModelViewSet):
     queryset = Madre.objects.all()
     serializer_class = MadreSerializer
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.DjangoModelPermissions]
 
     def perform_create(self, serializer):
         serializer.save(created_by=self.request.user)
@@ -38,7 +38,7 @@ class MadreViewSet(ModelViewSet):
 class PartoViewSet(ModelViewSet):
     queryset = Parto.objects.all()
     serializer_class = PartoSerializer
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.DjangoModelPermissions]
 
     def perform_create(self, serializer):
         serializer.save(created_by=self.request.user)
@@ -49,7 +49,7 @@ class PartoViewSet(ModelViewSet):
 class RecienNacidoViewSet(ModelViewSet):
     queryset = RecienNacido.objects.all()
     serializer_class = RecienNacidoSerializer
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.DjangoModelPermissions]
     def perform_create(self, serializer):
         serializer.save(created_by=self.request.user)
 

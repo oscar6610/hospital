@@ -3,6 +3,7 @@ from . import views
 from rest_framework.routers import DefaultRouter
 
 
+
 router = DefaultRouter()
 router.register(r'doctor', views.DoctorViewSet, basename='doctor')
 router.register(r'madre', views.MadreViewSet, basename='madre')
